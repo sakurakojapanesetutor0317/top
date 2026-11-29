@@ -749,7 +749,7 @@ a.tag:hover {
 </footer>
 </div>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>
-<script src="assets/js/grammar-pages.js?v=20261023-forms1"></script>
+<script src="assets/js/grammar-pages.js?v=20261130-comparisons1"></script>
 <script src="assets/js/grammar-connections.js?v=20261023-forms1"></script>
 <script>
 /* ============================================================
@@ -1072,6 +1072,10 @@ function homeView(){
   <section class="category functions" aria-labelledby="sec-fn">
     <div class="category-head"><span class="category-icon"><img src="assets/icons/meaning-book.png" alt=""></span><h2 id="sec-fn">Meaning &amp; Function</h2></div>
     <div class="game-grid">${HOME_FUNCTIONS.map(([fn,en]) => hubCard(`#fn-${fn}`,en)).join("")}${hubCard("N5_question-words.html","Question Words")}${hubCard("sakimae.html","Time, Order & Position")}${hubCard("https://sakurakojapanesetutor0317.github.io/top/Grammarhub/n5/wear.html","How to Say Wear")}</div>
+  </section>
+  <section class="category forms" aria-labelledby="sec-comparison">
+    <div class="category-head"><span class="category-icon"><img src="assets/icons/forms-book.png" alt=""></span><h2 id="sec-comparison">Similar Grammar</h2></div>
+    <div class="game-grid">${hubCard("comparisons.html","Compare Similar Grammar · N1–N4")}</div>
   </section>
   <section class="category connections" aria-labelledby="sec-conn">
     <div class="category-head"><span class="category-icon"><img src="assets/icons/meaning-book.png" alt=""></span><h2 id="sec-conn">Connection Words</h2></div>
