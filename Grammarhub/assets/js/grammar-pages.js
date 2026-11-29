@@ -4986,5 +4986,11 @@ window.GRAMMAR_PAGES = [
     "ids": [
       "n3-103"
     ]
-  }
+  },
+  {"u":"n1/N1_gatera-tsuideni-nagara-katawara.html","ja":"〜がてら・〜ついでに・〜ながら・〜かたわら","en":"Two actions · Opportunity & overlap","lv":"N1","a":["がてら","ついでに","ながら","かたわら"],"k":["similar grammar","grammar comparison","Two actions · Opportunity & overlap"],"forms":["masu_stem","dictionary_form","ta_form","noun"],"ids":["g-gatera"]},
+  {"u":"n1/N1_concession-comparison.html","ja":"〜にもかかわらず・〜ものの・〜とはいえ・〜ながらも","en":"Concession · Despite & although","lv":"N1","a":["にもかかわらず","ものの","とはいえ","ながらも"],"k":["similar grammar","grammar comparison","Concession · Despite & although"],"forms":["plain_form","noun","adjective","masu_stem"]},
+  {"u":"n1/N1_reason-comparison.html","ja":"〜おかげで・〜せいで・〜ばかりに・〜あまり","en":"Cause · Gratitude, blame & regret","lv":"N1","a":["おかげで","せいで","ばかりに","あまり"],"k":["similar grammar","grammar comparison","Cause · Gratitude, blame & regret"],"forms":["plain_form","noun","adjective","dictionary_form","ta_form"]},
+  {"u":"n1/N1_immediate-sequence.html","ja":"〜とたん・〜や否や・〜が早いか・〜なり","en":"Immediate sequence · As soon as","lv":"N1","a":["とたん","や否や","が早いか","なり"],"k":["similar grammar","grammar comparison","Immediate sequence · As soon as"],"forms":["dictionary_form","ta_form"]},
+  {"u":"n1/N1_obligation-comparison.html","ja":"〜ざるを得ない・〜ずにはいられない・〜ないわけにはいかない・〜ずにはすまない","en":"Necessity · Compulsion & responsibility","lv":"N1","a":["ざるを得ない","ずにはいられない","ないわけにはいかない","ずにはすまない"],"k":["similar grammar","grammar comparison","Necessity · Compulsion & responsibility"],"forms":["nai_form"]},
+  {"u":"n1/N1_emphasis-comparison.html","ja":"〜はおろか・〜どころか・〜ばかりか・〜のみならず","en":"Emphasis · Not only & far from","lv":"N1","a":["はおろか","どころか","ばかりか","のみならず"],"k":["similar grammar","grammar comparison","Emphasis · Not only & far from"],"forms":["plain_form","noun","adjective"]}
 ];
