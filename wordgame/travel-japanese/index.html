@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=travel4">
+<link rel="stylesheet" href="css/style.css?v=travel5">
 </head>
 <body>
 
@@ -74,7 +74,6 @@
     <symbol id="ic-store" viewBox="0 0 24 24"><path d="M2 7h20"/><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7v3a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0V7"/></symbol>
     <symbol id="ic-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
     <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
   </defs>
 </svg>
@@ -109,10 +108,13 @@
     <!-- ================= HOME of one situation (choose a scene) ================= -->
     <section class="view hidden" id="view-home">
       <header class="menu-head">
-        <a class="homebtn" href="index.html" id="home-all" aria-label="All situations"><svg class="i"><use href="#i-grid"/></svg></a>
+        <span class="brand-flower" aria-hidden="true"><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="flower-center"></span></span>
         <span class="brand">Sakura Japanese</span>
         <button class="head-link" type="button" data-open-help><svg class="i"><use href="#i-help"/></svg>How to Play</button>
       </header>
+      <nav class="place-nav" aria-label="Place navigation">
+        <a class="link-inline" href="index.html" id="home-all">All places</a>
+      </nav>
       <div class="hero">
         <p class="hero-jp" lang="ja" id="home-ja"></p>
         <h1 id="home-title"></h1>
@@ -132,7 +134,7 @@
           <span class="mt"><b>Learning Progress</b><small>Mastered and to-review items in every scene</small></span>
         </button>
       </div>
-      <p class="menu-foot"><a class="link-inline" href="index.html">← All situations</a></p>
+      <p class="menu-foot"><a class="link-inline" href="index.html">All places</a></p>
     </section>
 
     <!-- ================= SCENE (study) ================= -->

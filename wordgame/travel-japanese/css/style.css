@@ -89,6 +89,14 @@ kbd{font:700 12px/1 var(--font-ui);padding:3px 6px;border-radius:6px;border:1px 
 
 /* ---------- 7. home ---------- */
 .hero{padding:30px clamp(18px,6vw,56px) 4px;text-align:center}
+.place-nav{padding:0 clamp(14px,4vw,20px)}
+.place-nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--plum);font-size:14px}
+.place-nav + .hero{padding-top:8px}
+@media (max-width:480px){
+  .menu-head{column-gap:8px}
+  .menu-head .brand{font-size:18px}
+  .menu-head .head-link svg.i{display:none}
+}
 .hero-jp{margin:0;font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--pink)}
 .hero h1{margin:4px 0 0;font:800 clamp(34px,9vw,46px)/1.05 var(--font-head);color:var(--plum)}
 .hero-sub{margin:12px auto 0;max-width:420px;color:var(--muted);font-size:16px}
