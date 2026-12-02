@@ -16,7 +16,7 @@ window.RVR_CONFIG = {
 
   /* ---- difficulty ----
      speed > 1 falls faster, speed < 1 falls slower. The learner chooses one before each game. */
-  defaultDifficulty: 'normal',
+  defaultDifficulty: 'relaxed',
   difficulties: {
     relaxed: { label: 'Relaxed', speed: 0.7 },
     normal:  { label: 'Normal',  speed: 1 },

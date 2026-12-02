@@ -17,3 +17,7 @@ cafe,pickup,Getting Your Order,うけとり,bell,7
 cafe,extras,"Sugar, Milk & More",さとう・ミルク など,drop,8
 cafe,wifi,Wi-Fi & Facilities,Wi-Fi・コンセント・トイレ,wifi,9
 cafe,return,Self-Service & Leaving,セルフサービス・かえるとき,tray,10
+ramen,tickets,Queuing & Meal Tickets,ぎょうれつと しょっけん,card,1
+ramen,ordering,Noodles & Toppings,めんと トッピング,noodles,2
+hotel,checkin,Check-in & Reservations,チェックインと よやく,door,1
+hotel,stay,Your Stay & Checkout,たいざいと チェックアウト,bed,2

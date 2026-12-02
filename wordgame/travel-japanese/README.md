@@ -5,12 +5,12 @@
 ## 画面と流れ
 | URL | 画面 |
 |---|---|
-| `index.html` | シチュエーション一覧（Restaurant, Café …） |
+| `index.html` | シチュエーション一覧（Restaurant, Café, Ramen Shop, Hotel） |
 | `index.html?situation=restaurant` | Restaurant のホーム（場面一覧・ゲーム・Culture Tips・進捗） |
 | `index.html?situation=cafe` | Café のホーム |
 | `…#scene/<場面キー>` | Study Mode（Culture Tips → Vocabulary / Customer / Staff / To Review、前後の場面へ移動） |
 | `…#tips` | そのシチュエーションの Culture Tips 全件 |
-| `…#practice` → `#game` → `#results` | Vocabulary Rush（出題はシチュエーション全体から） |
+| `…#practice` → `#game` → `#results` | Vocabulary Rush（出題はシチュエーション全体から。フレーズは Customer または Staff を選択） |
 | `…#progress` | 学習進捗 |
 
 旧版のリンク（`index.html#scene/Menu` など）は Restaurant の対応する場面に自動で移動します。
@@ -35,7 +35,7 @@
 - 新しいIDの付け方：どこでも使える項目は `V/C/S` の連番（V094, C122, S077 …）、そのシチュエーション専用は接頭辞付き（`RA-C001` など。Café は `CA-`）。
 - **Japanese はひらがな・カタカナ**。漢字を出す場合は `{予約|よやく}` の形でルビを付けます（Culture Tips の本文でも使用可）。
 - **Confusable Group**：同じタグの行は、ゲームで同じ問題の選択肢に並びません（例：`receipt`）。複数は `receipt, payment`。
-- **Status**（Situations）：`Published`＝一覧に表示 / `Draft`＝一覧に出さず `?situation=キー` で確認用に開ける / `Hidden`＝書き出さない。
+- **Status**（Situations）：`Published`＝一覧に表示 / `Draft`＝一覧に出さず `?situation=キー` で開ける（公開ホストではURLを知っている人もアクセス可能） / `Hidden`＝書き出さない。
 - **Icon**：utensils, coffee, clock, door, book, pencil, shield, alert, card, bag, snow, cake, bell, drop, wifi, tray, pin, noodles, fish, glass, bed, cart, train, store, plane
 
 ### 書き出し → 生成

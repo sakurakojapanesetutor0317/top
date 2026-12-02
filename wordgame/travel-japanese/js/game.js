@@ -35,7 +35,8 @@ window.RVRGame = (function () {
     function frame(t) {
       S.raf = requestAnimationFrame(frame);
       if (!S.last) { S.last = t; return; }
-      var dt = Math.min(t - S.last, 100);   // a long frame (tab switch, slow phone) never jumps the clock
+      // Pause/resume resets the frame baseline, including when the tab is hidden.
+      var dt = t - S.last;
       S.last = t;
       if (S.paused) return;
 
@@ -73,6 +74,10 @@ window.RVRGame = (function () {
       var avoid = S.recent.slice(-Math.min(2, ids.length - 1));
       var cands = ids.filter(function (id) { return avoid.indexOf(id) < 0; });
       if (!cands.length) cands = ids.slice();
+      if (S.qCount === 1) {
+        var otherKind = cands.filter(function (id) { return byId[id].type !== byId[lastId].type; });
+        if (otherKind.length) cands = otherKind;
+      }
       var weights = cands.map(function (id) {
         var s = S.sess[id], r = P.get(id);
         var w = r.mastered ? 0.6 : 2;

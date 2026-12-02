@@ -2,7 +2,7 @@
    change the Sheet, export it, and run the tool again. */
 window.RVR_DATA = {
  "source": "Sakura Japanese | Travel Japanese Phrase Bank (Google Sheet)",
- "generated": "2026-11-28 00:36",
+ "generated": "2026-12-03 00:17",
  "situations": [
   {
    "key": "restaurant",
@@ -151,6 +151,56 @@ window.RVR_DATA = {
     }
    ],
    "count": 189
+  },
+  {
+   "key": "ramen",
+   "name": "Ramen Shop",
+   "ja": "ラーメンや",
+   "icon": "noodles",
+   "order": 3,
+   "published": true,
+   "scenes": [
+    {
+     "key": "tickets",
+     "name": "Queuing & Meal Tickets",
+     "ja": "ぎょうれつと しょっけん",
+     "icon": "card",
+     "order": 1
+    },
+    {
+     "key": "ordering",
+     "name": "Noodles & Toppings",
+     "ja": "めんと トッピング",
+     "icon": "noodles",
+     "order": 2
+    }
+   ],
+   "count": 24
+  },
+  {
+   "key": "hotel",
+   "name": "Hotel",
+   "ja": "ホテル",
+   "icon": "bed",
+   "order": 4,
+   "published": true,
+   "scenes": [
+    {
+     "key": "checkin",
+     "name": "Check-in & Reservations",
+     "ja": "チェックインと よやく",
+     "icon": "door",
+     "order": 1
+    },
+    {
+     "key": "stay",
+     "name": "Your Stay & Checkout",
+     "ja": "たいざいと チェックアウト",
+     "icon": "bed",
+     "order": 2
+    }
+   ],
+   "count": 24
   }
  ],
  "items": [
@@ -160,7 +210,7 @@ window.RVR_DATA = {
   {"id": "V069", "group": "vocabulary", "type": "word", "japanese": "ていきゅうび", "romaji": "Teikyūbi", "english": "Regular closing day", "audio": null, "cg": [], "uses": {"restaurant": "hours"}},
   {"id": "V005", "group": "vocabulary", "type": "word", "japanese": "まちじかん", "romaji": "Machijikan", "english": "Waiting time", "audio": null, "cg": [], "uses": {"restaurant": "hours"}},
   {"id": "V070", "group": "vocabulary", "type": "word", "japanese": "なまえ", "romaji": "Namae", "english": "Name", "audio": null, "cg": [], "uses": {"restaurant": "hours"}},
-  {"id": "V001", "group": "vocabulary", "type": "word", "japanese": "よやく", "romaji": "Yoyaku", "english": "Reservation", "audio": null, "cg": [], "uses": {"restaurant": "entering"}},
+  {"id": "V001", "group": "vocabulary", "type": "word", "japanese": "よやく", "romaji": "Yoyaku", "english": "Reservation", "audio": null, "cg": [], "uses": {"restaurant": "entering", "hotel": "checkin"}},
   {"id": "V002", "group": "vocabulary", "type": "word", "japanese": "せき", "romaji": "Seki", "english": "Seat", "audio": null, "cg": [], "uses": {"restaurant": "entering", "cafe": "entering"}},
   {"id": "V003", "group": "vocabulary", "type": "word", "japanese": "まんせき", "romaji": "Manseki", "english": "Full (no seats available)", "audio": null, "cg": [], "uses": {"restaurant": "entering", "cafe": "entering"}},
   {"id": "V004", "group": "vocabulary", "type": "word", "japanese": "あいている", "romaji": "Aite iru", "english": "Open / Free (not taken)", "audio": null, "cg": ["open"], "uses": {"restaurant": "entering", "cafe": "entering"}},
@@ -192,8 +242,8 @@ window.RVR_DATA = {
   {"id": "V011", "group": "vocabulary", "type": "word", "japanese": "ちゅうもん", "romaji": "Chūmon", "english": "Order", "audio": null, "cg": [], "uses": {"restaurant": "ordering", "cafe": "order"}},
   {"id": "V077", "group": "vocabulary", "type": "word", "japanese": "よびだしボタン", "romaji": "Yobidashi botan", "english": "Call button", "audio": null, "cg": [], "uses": {"restaurant": "ordering"}},
   {"id": "V078", "group": "vocabulary", "type": "word", "japanese": "タッチパネル", "romaji": "Tacchi paneru", "english": "Touch screen (for ordering)", "audio": null, "cg": [], "uses": {"restaurant": "ordering"}},
-  {"id": "V079", "group": "vocabulary", "type": "word", "japanese": "けんばいき", "romaji": "Kenbaiki", "english": "Meal ticket machine", "audio": null, "cg": [], "uses": {"restaurant": "ordering"}},
-  {"id": "V017", "group": "vocabulary", "type": "word", "japanese": "おおもり", "romaji": "Ōmori", "english": "Large portion", "audio": null, "cg": [], "uses": {"restaurant": "ordering"}},
+  {"id": "V079", "group": "vocabulary", "type": "word", "japanese": "けんばいき", "romaji": "Kenbaiki", "english": "Meal ticket machine", "audio": null, "cg": [], "uses": {"restaurant": "ordering", "ramen": "tickets"}},
+  {"id": "V017", "group": "vocabulary", "type": "word", "japanese": "おおもり", "romaji": "Ōmori", "english": "Large portion", "audio": null, "cg": [], "uses": {"restaurant": "ordering", "ramen": "ordering"}},
   {"id": "V018", "group": "vocabulary", "type": "word", "japanese": "ふつうもり", "romaji": "Futsūmori", "english": "Regular portion", "audio": null, "cg": [], "uses": {"restaurant": "ordering"}},
   {"id": "V019", "group": "vocabulary", "type": "word", "japanese": "こもり", "romaji": "Komori", "english": "Small portion", "audio": null, "cg": [], "uses": {"restaurant": "ordering"}},
   {"id": "V020", "group": "vocabulary", "type": "word", "japanese": "ついか", "romaji": "Tsuika", "english": "Addition / Extra order", "audio": null, "cg": [], "uses": {"restaurant": "ordering"}},
@@ -230,7 +280,7 @@ window.RVR_DATA = {
   {"id": "V053", "group": "vocabulary", "type": "word", "japanese": "おかいけい", "romaji": "Okaikei", "english": "Bill / check", "audio": null, "cg": [], "uses": {"restaurant": "payment", "cafe": "order"}},
   {"id": "V054", "group": "vocabulary", "type": "word", "japanese": "レジ", "romaji": "Reji", "english": "Cash register", "audio": null, "cg": [], "uses": {"restaurant": "payment", "cafe": "order"}},
   {"id": "V091", "group": "vocabulary", "type": "word", "japanese": "でんぴょう", "romaji": "Denpyō", "english": "Bill slip (left on your table)", "audio": null, "cg": [], "uses": {"restaurant": "payment"}},
-  {"id": "V055", "group": "vocabulary", "type": "word", "japanese": "げんきん", "romaji": "Genkin", "english": "Cash", "audio": null, "cg": [], "uses": {"restaurant": "payment", "cafe": "order"}},
+  {"id": "V055", "group": "vocabulary", "type": "word", "japanese": "げんきん", "romaji": "Genkin", "english": "Cash", "audio": null, "cg": [], "uses": {"restaurant": "payment", "cafe": "order", "ramen": "tickets"}},
   {"id": "V056", "group": "vocabulary", "type": "word", "japanese": "クレジットカード", "romaji": "Kurejitto kādo", "english": "Credit card", "audio": null, "cg": [], "uses": {"restaurant": "payment", "cafe": "order"}},
   {"id": "V057", "group": "vocabulary", "type": "word", "japanese": "でんしマネー", "romaji": "Denshi manē", "english": "Electronic money", "audio": null, "cg": ["e-money"], "uses": {"restaurant": "payment", "cafe": "order"}},
   {"id": "V058", "group": "vocabulary", "type": "word", "japanese": "タッチけっさい", "romaji": "Tacchi kessai", "english": "Contactless payment", "audio": null, "cg": ["e-money"], "uses": {"restaurant": "payment", "cafe": "order"}},
@@ -278,6 +328,18 @@ window.RVR_DATA = {
   {"id": "CA-V036", "group": "vocabulary", "type": "word", "japanese": "じかんせいげん", "romaji": "Jikan seigen", "english": "Time limit", "audio": null, "cg": [], "uses": {"cafe": "wifi"}},
   {"id": "CA-V018", "group": "vocabulary", "type": "word", "japanese": "トレー", "romaji": "Torē", "english": "Tray", "audio": null, "cg": [], "uses": {"cafe": "return"}},
   {"id": "CA-V037", "group": "vocabulary", "type": "word", "japanese": "ごみばこ", "romaji": "Gomibako", "english": "Trash bin", "audio": null, "cg": [], "uses": {"cafe": "return"}},
+  {"id": "RA-V201", "group": "vocabulary", "type": "word", "japanese": "しょっけん", "romaji": "Shokken", "english": "Meal ticket", "audio": null, "cg": [], "uses": {"ramen": "tickets"}},
+  {"id": "RA-V203", "group": "vocabulary", "type": "word", "japanese": "ぎょうれつ", "romaji": "Gyouretsu", "english": "Queue / line", "audio": null, "cg": [], "uses": {"ramen": "tickets"}},
+  {"id": "RA-V205", "group": "vocabulary", "type": "word", "japanese": "かため", "romaji": "Katame", "english": "Firm (noodles)", "audio": null, "cg": [], "uses": {"ramen": "ordering"}},
+  {"id": "RA-V206", "group": "vocabulary", "type": "word", "japanese": "ふつう", "romaji": "Futsuu", "english": "Regular", "audio": null, "cg": [], "uses": {"ramen": "ordering"}},
+  {"id": "RA-V208", "group": "vocabulary", "type": "word", "japanese": "あじたま", "romaji": "Ajitama", "english": "Seasoned soft-boiled egg", "audio": null, "cg": [], "uses": {"ramen": "ordering"}},
+  {"id": "HO-V210", "group": "vocabulary", "type": "word", "japanese": "パスポート", "romaji": "Pasupooto", "english": "Passport", "audio": null, "cg": [], "uses": {"hotel": "checkin"}},
+  {"id": "HO-V211", "group": "vocabulary", "type": "word", "japanese": "ルームキー", "romaji": "Ruumukii", "english": "Room key", "audio": null, "cg": [], "uses": {"hotel": "checkin"}},
+  {"id": "HO-V212", "group": "vocabulary", "type": "word", "japanese": "はくすう", "romaji": "Hakusuu", "english": "Number of nights", "audio": null, "cg": [], "uses": {"hotel": "checkin"}},
+  {"id": "HO-V213", "group": "vocabulary", "type": "word", "japanese": "にもつ", "romaji": "Nimotsu", "english": "Luggage", "audio": null, "cg": [], "uses": {"hotel": "stay"}},
+  {"id": "HO-V214", "group": "vocabulary", "type": "word", "japanese": "ちょうしょく", "romaji": "Choushoku", "english": "Breakfast", "audio": null, "cg": [], "uses": {"hotel": "stay"}},
+  {"id": "HO-V215", "group": "vocabulary", "type": "word", "japanese": "エレベーター", "romaji": "Erebeetaa", "english": "Elevator", "audio": null, "cg": [], "uses": {"hotel": "stay"}},
+  {"id": "HO-V216", "group": "vocabulary", "type": "word", "japanese": "チェックアウト", "romaji": "Chekkuauto", "english": "Checkout", "audio": null, "cg": [], "uses": {"hotel": "stay"}},
   {"id": "C083", "group": "customer", "type": "phrase", "japanese": "まだ あいていますか？", "romaji": "Mada aite imasu ka?", "english": "Are you still open?", "audio": null, "cg": ["open"], "uses": {"restaurant": "hours", "cafe": "entering"}},
   {"id": "C084", "group": "customer", "type": "phrase", "japanese": "なんじまでですか？", "romaji": "Nanji made desu ka?", "english": "What time do you close?", "audio": null, "cg": [], "uses": {"restaurant": "hours", "cafe": "entering"}},
   {"id": "C085", "group": "customer", "type": "phrase", "japanese": "なんじからですか？", "romaji": "Nanji kara desu ka?", "english": "What time do you open?", "audio": null, "cg": [], "uses": {"restaurant": "hours"}},
@@ -288,7 +350,7 @@ window.RVR_DATA = {
   {"id": "C088", "group": "customer", "type": "phrase", "japanese": "あと なんぷん くらいですか？", "romaji": "Ato nanpun kurai desu ka?", "english": "About how many more minutes?", "audio": null, "cg": ["wait-time"], "uses": {"restaurant": "hours"}},
   {"id": "C090", "group": "customer", "type": "phrase", "japanese": "そとで まちますか？", "romaji": "Soto de machimasu ka?", "english": "Should we wait outside?", "audio": null, "cg": [], "uses": {"restaurant": "hours"}},
   {"id": "C111", "group": "customer", "type": "phrase", "japanese": "なまえを かきますか？", "romaji": "Namae o kakimasu ka?", "english": "Should I write my name?", "audio": null, "cg": ["write-name"], "uses": {"restaurant": "hours"}},
-  {"id": "C001", "group": "customer", "type": "phrase", "japanese": "ひとりです。", "romaji": "Hitori desu.", "english": "Just one person.", "audio": null, "cg": [], "uses": {"restaurant": "entering", "cafe": "entering"}},
+  {"id": "C001", "group": "customer", "type": "phrase", "japanese": "ひとりです。", "romaji": "Hitori desu.", "english": "Just one person.", "audio": null, "cg": [], "uses": {"restaurant": "entering", "cafe": "entering", "ramen": "tickets"}},
   {"id": "C002", "group": "customer", "type": "phrase", "japanese": "ふたりです。", "romaji": "Futari desu.", "english": "Two people.", "audio": null, "cg": [], "uses": {"restaurant": "entering", "cafe": "entering"}},
   {"id": "C003", "group": "customer", "type": "phrase", "japanese": "さんにんです。", "romaji": "Sannin desu.", "english": "Three people.", "audio": null, "cg": [], "uses": {"restaurant": "entering"}},
   {"id": "C004", "group": "customer", "type": "phrase", "japanese": "よにんです。", "romaji": "Yonin desu.", "english": "Four people.", "audio": null, "cg": [], "uses": {"restaurant": "entering"}},
@@ -379,7 +441,7 @@ window.RVR_DATA = {
   {"id": "C068", "group": "customer", "type": "phrase", "japanese": "ここで はらいますか？", "romaji": "Koko de haraimasu ka?", "english": "Do I pay here?", "audio": null, "cg": ["where-to-pay"], "uses": {"restaurant": "payment", "cafe": "order"}},
   {"id": "C069", "group": "customer", "type": "phrase", "japanese": "べつべつで おねがいします。", "romaji": "Betsubetsu de onegai shimasu.", "english": "Separate checks, please.", "audio": null, "cg": [], "uses": {"restaurant": "payment"}},
   {"id": "C070", "group": "customer", "type": "phrase", "japanese": "いっしょで おねがいします。", "romaji": "Issho de onegai shimasu.", "english": "Together, please. (one bill)", "audio": null, "cg": ["together"], "uses": {"restaurant": "payment"}},
-  {"id": "C071", "group": "customer", "type": "phrase", "japanese": "カードは つかえますか？", "romaji": "Kādo wa tsukaemasu ka?", "english": "Do you accept cards?", "audio": null, "cg": ["cards"], "uses": {"restaurant": "payment", "cafe": "order"}},
+  {"id": "C071", "group": "customer", "type": "phrase", "japanese": "カードは つかえますか？", "romaji": "Kādo wa tsukaemasu ka?", "english": "Do you accept cards?", "audio": null, "cg": ["cards"], "uses": {"restaurant": "payment", "cafe": "order", "ramen": "tickets"}},
   {"id": "C073", "group": "customer", "type": "phrase", "japanese": "タッチけっさいは できますか？", "romaji": "Tacchi kessai wa dekimasu ka?", "english": "Can I pay contactless?", "audio": null, "cg": ["cards"], "uses": {"restaurant": "payment", "cafe": "order"}},
   {"id": "C108", "group": "customer", "type": "phrase", "japanese": "げんきんだけですか？", "romaji": "Genkin dake desu ka?", "english": "Is it cash only?", "audio": null, "cg": [], "uses": {"restaurant": "payment", "cafe": "order"}},
   {"id": "C072", "group": "customer", "type": "phrase", "japanese": "げんきんで おねがいします。", "romaji": "Genkin de onegai shimasu.", "english": "I'll pay in cash.", "audio": null, "cg": [], "uses": {"restaurant": "payment", "cafe": "order"}},
@@ -422,6 +484,20 @@ window.RVR_DATA = {
   {"id": "CA-C019", "group": "customer", "type": "phrase", "japanese": "これ、どこに おきますか？", "romaji": "Kore, doko ni okimasu ka?", "english": "Where should I put this?", "audio": null, "cg": [], "uses": {"cafe": "return"}},
   {"id": "CA-C031", "group": "customer", "type": "phrase", "japanese": "ごみばこは どこですか？", "romaji": "Gomibako wa doko desu ka?", "english": "Where is the trash bin?", "audio": null, "cg": [], "uses": {"cafe": "return"}},
   {"id": "CA-C032", "group": "customer", "type": "phrase", "japanese": "おみずは どこですか？", "romaji": "Omizu wa doko desu ka?", "english": "Where's the water?", "audio": null, "cg": [], "uses": {"cafe": "return"}},
+  {"id": "RA-C201", "group": "customer", "type": "phrase", "japanese": "ここに ならびますか。", "romaji": "Koko ni narabimasu ka.", "english": "Do I line up here?", "audio": null, "cg": [], "uses": {"ramen": "tickets"}},
+  {"id": "RA-C202", "group": "customer", "type": "phrase", "japanese": "しょっけんは どこで かいますか。", "romaji": "Shokken wa doko de kaimasu ka.", "english": "Where do I buy a meal ticket?", "audio": null, "cg": [], "uses": {"ramen": "tickets"}},
+  {"id": "RA-C205", "group": "customer", "type": "phrase", "japanese": "めんは かためで おねがいします。", "romaji": "Men wa katame de onegai shimasu.", "english": "Firm noodles, please.", "audio": null, "cg": [], "uses": {"ramen": "ordering"}},
+  {"id": "RA-C206", "group": "customer", "type": "phrase", "japanese": "あじたまを ついかできますか。", "romaji": "Ajitama o tsuika dekimasu ka.", "english": "Can I add a seasoned egg?", "audio": null, "cg": [], "uses": {"ramen": "ordering"}},
+  {"id": "RA-C207", "group": "customer", "type": "phrase", "japanese": "にんにくなしで おねがいします。", "romaji": "Ninniku nashi de onegai shimasu.", "english": "No garlic, please.", "audio": null, "cg": [], "uses": {"ramen": "ordering"}},
+  {"id": "RA-C208", "group": "customer", "type": "phrase", "japanese": "おおもりに できますか。", "romaji": "Oomori ni dekimasu ka.", "english": "Can I get a large portion?", "audio": null, "cg": [], "uses": {"ramen": "ordering"}},
+  {"id": "HO-C209", "group": "customer", "type": "phrase", "japanese": "チェックインを おねがいします。", "romaji": "Chekkuin o onegai shimasu.", "english": "I'd like to check in, please.", "audio": null, "cg": [], "uses": {"hotel": "checkin"}},
+  {"id": "HO-C210", "group": "customer", "type": "phrase", "japanese": "よやくを しています。", "romaji": "Yoyaku o shite imasu.", "english": "I have a reservation.", "audio": null, "cg": [], "uses": {"hotel": "checkin"}},
+  {"id": "HO-C211", "group": "customer", "type": "phrase", "japanese": "ふたりで にはくです。", "romaji": "Futari de nihaku desu.", "english": "It's for two people and two nights.", "audio": null, "cg": [], "uses": {"hotel": "checkin"}},
+  {"id": "HO-C212", "group": "customer", "type": "phrase", "japanese": "いま チェックインできますか。", "romaji": "Ima chekkuin dekimasu ka.", "english": "Can I check in now?", "audio": null, "cg": [], "uses": {"hotel": "checkin"}},
+  {"id": "HO-C213", "group": "customer", "type": "phrase", "japanese": "あさごはんは なんじからですか。", "romaji": "Asagohan wa nanji kara desu ka.", "english": "What time does breakfast start?", "audio": null, "cg": [], "uses": {"hotel": "stay"}},
+  {"id": "HO-C214", "group": "customer", "type": "phrase", "japanese": "チェックアウトは なんじですか。", "romaji": "Chekkuauto wa nanji desu ka.", "english": "What time is checkout?", "audio": null, "cg": [], "uses": {"hotel": "stay"}},
+  {"id": "HO-C215", "group": "customer", "type": "phrase", "japanese": "にもつを あずけても いいですか。", "romaji": "Nimotsu o azukete mo ii desu ka.", "english": "May I leave my luggage here?", "audio": null, "cg": [], "uses": {"hotel": "stay"}},
+  {"id": "HO-C216", "group": "customer", "type": "phrase", "japanese": "ワイファイの パスワードは なんですか。", "romaji": "Waifai no pasuwaado wa nan desu ka.", "english": "What's the Wi-Fi password?", "audio": null, "cg": [], "uses": {"hotel": "stay"}},
   {"id": "S006", "group": "staff", "type": "phrase", "japanese": "ただいま まんせきです。", "romaji": "Tadaima manseki desu.", "english": "We're currently full.", "audio": null, "cg": [], "uses": {"restaurant": "hours", "cafe": "entering"}},
   {"id": "S033", "group": "staff", "type": "phrase", "japanese": "あと じゅっぷんほど おまちください。", "romaji": "Ato juppun hodo omachi kudasai.", "english": "Please wait about ten more minutes.", "audio": null, "cg": ["wait-time"], "uses": {"restaurant": "hours"}},
   {"id": "S056", "group": "staff", "type": "phrase", "japanese": "おなまえを かいて おまちください。", "romaji": "Onamae o kaite omachi kudasai.", "english": "Please write your name and wait.", "audio": null, "cg": ["write-name"], "uses": {"restaurant": "hours"}},
@@ -519,7 +595,23 @@ window.RVR_DATA = {
   {"id": "CA-S022", "group": "staff", "type": "phrase", "japanese": "ごりようは にじかんまでです。", "romaji": "Goriyō wa nijikan made desu.", "english": "You can stay up to two hours.", "audio": null, "cg": [], "uses": {"cafe": "wifi"}},
   {"id": "CA-S012", "group": "staff", "type": "phrase", "japanese": "トレーは へんきゃくぐちへ おねがいします。", "romaji": "Torē wa henkyakuguchi e onegai shimasu.", "english": "Please return your tray to the return station.", "audio": null, "cg": [], "uses": {"cafe": "return"}},
   {"id": "CA-S023", "group": "staff", "type": "phrase", "japanese": "そのままで けっこうです。", "romaji": "Sono mama de kekkō desu.", "english": "You can leave it there.", "audio": null, "cg": [], "uses": {"cafe": "return"}},
-  {"id": "CA-S024", "group": "staff", "type": "phrase", "japanese": "おみずは セルフサービスと なっております。", "romaji": "Omizu wa serufu sābisu to natte orimasu.", "english": "Water is self-service.", "audio": null, "cg": [], "uses": {"cafe": "return"}}
+  {"id": "CA-S024", "group": "staff", "type": "phrase", "japanese": "おみずは セルフサービスと なっております。", "romaji": "Omizu wa serufu sābisu to natte orimasu.", "english": "Water is self-service.", "audio": null, "cg": [], "uses": {"cafe": "return"}},
+  {"id": "RA-S201", "group": "staff", "type": "phrase", "japanese": "しょっけんを さきに おかいください。", "romaji": "Shokken o saki ni okai kudasai.", "english": "Please buy a meal ticket first.", "audio": null, "cg": [], "uses": {"ramen": "tickets"}},
+  {"id": "RA-S202", "group": "staff", "type": "phrase", "japanese": "こちらに おならびください。", "romaji": "Kochira ni onarabi kudasai.", "english": "Please line up here.", "audio": null, "cg": [], "uses": {"ramen": "tickets"}},
+  {"id": "RA-S203", "group": "staff", "type": "phrase", "japanese": "しょっけんを おあずかりします。", "romaji": "Shokken o oazukari shimasu.", "english": "I'll take your meal ticket.", "audio": null, "cg": [], "uses": {"ramen": "tickets"}},
+  {"id": "RA-S204", "group": "staff", "type": "phrase", "japanese": "おひとりさまですか。", "romaji": "Ohitorisama desu ka.", "english": "Is it just you?", "audio": null, "cg": [], "uses": {"ramen": "tickets"}},
+  {"id": "RA-S205", "group": "staff", "type": "phrase", "japanese": "めんの かたさは どう なさいますか。", "romaji": "Men no katasa wa dou nasaimasu ka.", "english": "How firm would you like your noodles?", "audio": null, "cg": [], "uses": {"ramen": "ordering"}},
+  {"id": "RA-S206", "group": "staff", "type": "phrase", "japanese": "にんにくは いれますか。", "romaji": "Ninniku wa iremasu ka.", "english": "Would you like garlic?", "audio": null, "cg": [], "uses": {"ramen": "ordering"}},
+  {"id": "RA-S207", "group": "staff", "type": "phrase", "japanese": "おおもりは ひゃくえんです。", "romaji": "Oomori wa hyakuen desu.", "english": "It's an extra 100 yen for a large portion.", "audio": null, "cg": [], "uses": {"ramen": "ordering"}},
+  {"id": "RA-S208", "group": "staff", "type": "phrase", "japanese": "おみずは セルフサービスです。", "romaji": "Omizu wa serufusaabisu desu.", "english": "Water is self-service.", "audio": null, "cg": [], "uses": {"ramen": "ordering"}},
+  {"id": "HO-S209", "group": "staff", "type": "phrase", "japanese": "ごよやくの おなまえを おねがいします。", "romaji": "Goyoyaku no onamae o onegai shimasu.", "english": "What name is the reservation under?", "audio": null, "cg": [], "uses": {"hotel": "checkin"}},
+  {"id": "HO-S210", "group": "staff", "type": "phrase", "japanese": "パスポートを おみせください。", "romaji": "Pasupooto o omise kudasai.", "english": "Please show me your passport.", "audio": null, "cg": [], "uses": {"hotel": "checkin"}},
+  {"id": "HO-S211", "group": "staff", "type": "phrase", "japanese": "こちらが おへやの キーです。", "romaji": "Kochira ga oheya no kii desu.", "english": "Here's your room key.", "audio": null, "cg": [], "uses": {"hotel": "checkin"}},
+  {"id": "HO-S212", "group": "staff", "type": "phrase", "japanese": "おへやは さんがいです。", "romaji": "Oheya wa sangai desu.", "english": "Your room is on the third floor.", "audio": null, "cg": [], "uses": {"hotel": "checkin"}},
+  {"id": "HO-S213", "group": "staff", "type": "phrase", "japanese": "ちょうしょくは しちじからです。", "romaji": "Choushoku wa shichiji kara desu.", "english": "Breakfast starts at seven.", "audio": null, "cg": [], "uses": {"hotel": "stay"}},
+  {"id": "HO-S214", "group": "staff", "type": "phrase", "japanese": "チェックアウトは じゅうじです。", "romaji": "Chekkuauto wa juuji desu.", "english": "Checkout is at ten.", "audio": null, "cg": [], "uses": {"hotel": "stay"}},
+  {"id": "HO-S215", "group": "staff", "type": "phrase", "japanese": "おにもつは フロントで おあずかりできます。", "romaji": "Onimotsu wa furonto de oazukari dekimasu.", "english": "We can hold your luggage at the front desk.", "audio": null, "cg": [], "uses": {"hotel": "stay"}},
+  {"id": "HO-S216", "group": "staff", "type": "phrase", "japanese": "キーは こちらに おかえしください。", "romaji": "Kii wa kochira ni okaeshi kudasai.", "english": "Please return your key here.", "audio": null, "cg": [], "uses": {"hotel": "stay"}}
  ],
  "tips": [
   {"id": "CT024", "topic": "Opening hours and breaks", "text": "Many restaurants close between lunch and dinner (often around 3–5 pm) and stop taking orders 30–60 minutes before closing time (\"last order\"). A sign saying {準備中|じゅんびちゅう} (junbichū, \"preparing\") means the shop is closed for now; {営業中|えいぎょうちゅう} (eigyōchū) means it is open.", "related": [], "url": null, "uses": {"restaurant": "hours"}},
@@ -556,6 +648,14 @@ window.RVR_DATA = {
   {"id": "CA-CT003", "topic": "Collecting your order", "text": "At counter-service cafés, wait near the pickup counter and listen for your number, or watch the screen. Some cafés give you a buzzer that rings when your order is ready. At others, staff bring your order to your table.", "related": [], "url": null, "uses": {"cafe": "pickup"}},
   {"id": "CA-CT010", "topic": "Sugar, milk and straws", "text": "At self-service cafés, sugar, milk, napkins and straws are often on a separate counter. Iced drinks are usually sweetened with liquid syrup (gamu shiroppu) instead of sugar. Some cafés only give straws if you ask.", "related": [], "url": null, "uses": {"cafe": "extras"}},
   {"id": "CA-CT005", "topic": "Wi-Fi, outlets and time limits", "text": "Free Wi-Fi and power outlets are common at chain cafés but not available everywhere. Ask before using an outlet. Some cafés have a time limit when they are busy, often shown on a sign or the receipt.", "related": [], "url": null, "uses": {"cafe": "wifi"}},
-  {"id": "CA-CT006", "topic": "Returning trays", "text": "At self-service cafés, bring your tray, cups and rubbish to the return station (henkyakuguchi) when you leave. At table-service cafés, leave everything on the table unless staff tell you otherwise.", "related": [], "url": null, "uses": {"cafe": "return"}}
+  {"id": "CA-CT006", "topic": "Returning trays", "text": "At self-service cafés, bring your tray, cups and rubbish to the return station (henkyakuguchi) when you leave. At table-service cafés, leave everything on the table unless staff tell you otherwise.", "related": [], "url": null, "uses": {"cafe": "return"}},
+  {"id": "RA-CT201", "topic": "Meal ticket machines", "text": "Some ramen shops sell meal tickets at a machine near the entrance. Keep the ticket and give it to staff when asked. Machines vary in which payments they accept.", "related": [], "url": null, "uses": {"ramen": "tickets"}},
+  {"id": "RA-CT202", "topic": "Where to wait", "text": "Look for signs or follow staff directions. Some shops ask you to line up before buying a ticket, while others ask you to buy it first.", "related": [], "url": null, "uses": {"ramen": "tickets"}},
+  {"id": "RA-CT203", "topic": "Noodle firmness", "text": "Some shops ask how firm you want your noodles. If you have no preference, say “Futsuu de onegai shimasu” for the regular firmness. The options vary by shop.", "related": [], "url": null, "uses": {"ramen": "ordering"}},
+  {"id": "RA-CT204", "topic": "Counter service", "text": "Counter seating is common. Water may be self-service, and extra toppings may require a separate meal ticket.", "related": [], "url": null, "uses": {"ramen": "ordering"}},
+  {"id": "HO-CT205", "topic": "At the front desk", "text": "Have your booking name and confirmation handy. If the receptionist asks “Goyoyaku no onamae o onegai shimasu,” give the name on the booking.", "related": [], "url": null, "uses": {"hotel": "checkin"}},
+  {"id": "HO-CT206", "topic": "Arriving early", "text": "If you arrive before check-in time, ask if you can leave your bags at the front desk. Luggage storage depends on the hotel.", "related": [], "url": null, "uses": {"hotel": "checkin"}},
+  {"id": "HO-CT207", "topic": "Confirm the hotel’s times", "text": "Breakfast and checkout times vary. Ask the front desk or check the information you were given at check-in.", "related": [], "url": null, "uses": {"hotel": "stay"}},
+  {"id": "HO-CT208", "topic": "Leaving bags after checkout", "text": "Some hotels can keep your luggage for a few hours on checkout day. Ask at the front desk and keep any claim tag they give you.", "related": [], "url": null, "uses": {"hotel": "stay"}}
  ]
 };

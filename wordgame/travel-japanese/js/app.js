@@ -37,7 +37,7 @@
     tab: 'customer',
     query: '',
     kinds: [savedKinds && savedKinds.length && ['vocabulary', 'phrases', 'mixed'].indexOf(savedKinds[0]) >= 0 ? savedKinds[0] : 'mixed'],
-    speaker: 'both',
+    speaker: 'customer',
     set: 'normal',
     romaji: P.setting('romaji') !== false,
     difficulty: C.difficulties[P.setting('difficulty')] ? P.setting('difficulty') : C.defaultDifficulty,
@@ -62,7 +62,7 @@
     return kind === 'mixed' || (kind === 'phrases' ? p.group !== 'vocabulary' : p.group === kind);
   }
   function matches(p, kinds, speaker) {
-    return kinds.some(function (k) { return inKind(p, k); }) && (p.group === 'vocabulary' || speaker === 'both' || p.group === speaker);
+    return kinds.some(function (k) { return inKind(p, k); }) && (p.group === 'vocabulary' || p.group === speaker);
   }
   function settingKey(name) { return name + '-' + (CUR ? CUR.key : ''); }
 
@@ -266,17 +266,26 @@
   function drawSceneList() {
     var q = norm(app.query.trim()), base = tabItems();
     var list = base.filter(function (p) { return !q || norm(p.japanese).indexOf(q) >= 0 || norm(p.romaji).indexOf(q) >= 0 || norm(p.english).indexOf(q) >= 0; });
-    var note = '';
-    if (app.tab === 'review' && base.length) {
-      note = '<p class="tab-note">Items you missed and have not mastered yet. <button class="link-inline" type="button" id="sc-review-play">Practise everything to review →</button></p>';
+    var kind = STUDY_KINDS.find(function (k) { return k.key === app.tab; });
+    $('sc-count').textContent = (list.length === 1 ? '1 item' : list.length + ' items') + (kind ? ' · ' + kind.note : '');
+    if (!list.length) {
+      $('sc-list').innerHTML = '<div class="empty">' +
+        (app.tab === 'review' && !q ? 'Nothing to review here yet. Items you miss in a game will appear in this list.' : 'No items found. Try another word.') + '</div>';
+      return;
     }
-    var kind = STUDY_KINDS.filter(function (k) { return k.key === app.tab; })[0];
-    $('sc-count').innerHTML = (list.length === 1 ? '1 item' : list.length + ' items') + (kind ? ' · ' + kind.note : '');
-    $('sc-list').innerHTML = note + (list.length
-      ? list.map(function (p) { return rowHTML(p, { noKind: app.tab !== 'review' }); }).join('')
-      : '<div class="empty">' + (app.tab === 'review' && !q ? 'Nothing to review here yet. Items you miss in a game will appear in this list.' : 'No items found. Try another word.') + '</div>');
-    var rp = $('sc-review-play');
-    if (rp) rp.addEventListener('click', function () { app.set = 'mistakes'; app.kinds = ['mixed']; app.speaker = 'both'; app.session = null; go('practice'); });
+    if (app.tab === 'review') {
+      $('sc-list').innerHTML = STUDY_KINDS.map(function (kind) {
+        var items = list.filter(function (p) { return p.group === kind.key; });
+        if (!items.length) return '';
+        return '<section class="review-group"><h3 class="sec-title">' + esc(kind.label) +
+          '</h3><div class="plist">' +
+          items.map(function (p) { return rowHTML(p, { noKind: true }); }).join('') +
+          '</div><button class="btn ghost" type="button" data-review="' + kind.key + '">Practice ' +
+          esc(kind.label.toLowerCase()) + ' to review</button></section>';
+      }).join('');
+      return;
+    }
+    $('sc-list').innerHTML = list.map(function (p) { return rowHTML(p, { noKind: true }); }).join('');
   }
 
   if (CUR) {
@@ -287,6 +296,16 @@
       drawSceneList();
     });
     $('sc-search').addEventListener('input', function () { app.query = this.value; drawSceneList(); });
+    $('sc-list').addEventListener('click', function (e) {
+      var button = e.target.closest('[data-review]');
+      if (!button) return;
+      var kind = button.dataset.review;
+      app.kinds = [kind === 'vocabulary' ? 'vocabulary' : 'phrases'];
+      if (kind !== 'vocabulary') app.speaker = kind;
+      app.set = 'mistakes';
+      app.session = null;
+      go('practice');
+    });
     $('sc-play').addEventListener('click', function () { app.session = null; app.set = 'normal'; go('practice'); });
   }
 
@@ -313,8 +332,18 @@
   }
   function buildSession() {
     var pool = scopePool();
-    if (app.set === 'normal') app.session = Session.build('normal', pool);
-    else app.session = Session.build('custom', pool, { ids: setIds(app.set), label: app.set });
+    if (app.set === 'normal') {
+      app.session = Session.build('normal', pool);
+      var prompts = app.session.phrases;
+      if (app.kinds[0] === 'mixed' && prompts.length > 1 &&
+          prompts.every(function (p) { return p.type === prompts[0].type; })) {
+        var otherKind = pool.filter(function (p) { return p.type !== prompts[0].type; });
+        var extra = Session.build('normal', otherKind).phrases[0];
+        if (extra) prompts[prompts.length - 1] = extra;
+      }
+    } else {
+      app.session = Session.build('custom', pool, { ids: setIds(app.set), label: app.set });
+    }
     app.session.scene = 'All';
     app.session.kinds = app.kinds.slice();
     app.session.speaker = app.speaker;
@@ -323,18 +352,18 @@
 
   function renderPractice() {
     var all = ITEMS;
-    if (app.set !== 'normal' && setIds(app.set).length === 0) app.set = 'normal';
+    if (!app.session && app.set !== 'normal' && setIds(app.set).length === 0) app.set = 'normal';
     if (!app.session) buildSession();
     $('preview-title').textContent = 'Practice';
     $('preview-scene').innerHTML = esc(CUR.name) + ' · all scenes';
 
     $('pv-kinds').innerHTML = KINDS.map(function (k) {
-      var n = all.filter(function (p) { return inKind(p, k.key); }).length, on = app.kinds.indexOf(k.key) >= 0;
+      var n = all.filter(function (p) { return matches(p, [k.key], app.speaker); }).length, on = app.kinds.indexOf(k.key) >= 0;
       return '<button type="button" class="chip toggle' + (on ? ' on' : '') + '" data-kind="' + k.key + '" aria-pressed="' + on + '"' + (n ? '' : ' disabled') + '>' + esc(k.label) + ' <span class="n">' + n + '</span></button>';
     }).join('');
     $('pv-speaker-row').classList.toggle('hidden', app.kinds[0] === 'vocabulary');
-    $('pv-speaker').innerHTML = ['customer', 'staff', 'both'].map(function (k) {
-      return '<button type="button" role="radio" data-speaker="' + k + '" aria-checked="' + (app.speaker === k) + '">' + k.charAt(0).toUpperCase() + k.slice(1) + '<small>' + (k === 'customer' ? 'you say' : k === 'staff' ? 'you hear' : 'all phrases') + '</small></button>';
+    $('pv-speaker').innerHTML = ['customer', 'staff'].map(function (k) {
+      return '<button type="button" role="radio" data-speaker="' + k + '" aria-checked="' + (app.speaker === k) + '">' + k.charAt(0).toUpperCase() + k.slice(1) + '<small>' + (k === 'customer' ? 'you say' : 'you hear') + '</small></button>';
     }).join('');
     $('pv-set').innerHTML = SETS.map(function (t) {
       var n = t.key === 'normal' ? scopePool().length : setIds(t.key).length;
@@ -364,7 +393,6 @@
       var k = b.getAttribute('data-kind');
       if (app.kinds[0] === k) return;
       app.kinds = [k];
-      if (k === 'vocabulary') app.speaker = 'both';
       P.setting('kinds', app.kinds);
       app.session = null; renderPractice();
     });
@@ -404,7 +432,7 @@
   function startGame() {
     Audio.stop();
     var sess = app.session;
-    var pool = ITEMS.filter(function (p) { return matches(p, sess.kinds, sess.speaker || 'both'); });
+    var pool = ITEMS.filter(function (p) { return matches(p, sess.kinds, sess.speaker); });
     VIEWS.forEach(function (v) { $('view-' + v).classList.add('hidden'); });
     document.body.classList.add('in-game');
     G.view.classList.remove('hidden');
@@ -413,7 +441,6 @@
       config: C, progress: P, shuffle: Session.shuffle,
       phrases: sess.phrases,
       scope: pool,                    // choices come from the chosen practice type in this situation
-      fallback: ITEMS,                // only if the scope is too small: other items of this situation
       confusableGroups: CONFUSABLE,
       showRomaji: app.romaji,
       jpHTML: jp,
@@ -497,7 +524,7 @@
     $('r-mistakes').disabled = r.missed.length === 0;
   }
 
-  function restoreScope(r) { app.kinds = r.kinds.slice(); app.speaker = r.speaker || 'both'; }
+  function restoreScope(r) { app.kinds = r.kinds.slice(); app.speaker = r.speaker; }
   $('r-again').addEventListener('click', function () {
     var r = app.lastResult; restoreScope(r);
     app.set = r.set === 'normal' ? 'normal' : r.set;
